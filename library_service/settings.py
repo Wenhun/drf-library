@@ -47,7 +47,7 @@ INSTALLED_APPS = [
     "library",
     "rest_framework",
     "user",
-    "borrowing",
+    "borrowings",
 ]
 
 MIDDLEWARE = [
