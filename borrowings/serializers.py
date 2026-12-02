@@ -1,0 +1,36 @@
+from rest_framework import serializers
+from library.serializers import BookBorrowingSerializer
+from library.serializers import BookBorrowingSerializer
+from user.serializers import UserBorrowingSerializer
+from borrowings.models import Borrowing
+
+
+class BorrowingDetailSerializer(serializers.ModelSerializer):
+    user = UserBorrowingSerializer(read_only=True)
+    book = BookBorrowingSerializer(read_only=True)
+
+    class Meta:
+        model = Borrowing
+        fields = (
+            "id",
+            "user",
+            "book",
+            "borrow_date",
+            "expected_return_date",
+            "actual_return_date",
+        )
+
+
+class BorrowingListSerializer(serializers.ModelSerializer):
+    user_id = serializers.IntegerField(source="user.id", read_only=True)
+    book_id = serializers.IntegerField(source="book.id", read_only=True)
+    user_email = serializers.EmailField(source="user.email", read_only=True)
+
+    class Meta:
+        model = Borrowing
+        fields = (
+            "id",
+            "user_id",
+            "user_email",
+            "book_id",
+        )

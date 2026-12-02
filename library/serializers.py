@@ -55,3 +55,9 @@ class BookListSerializer(serializers.ModelSerializer):
     class Meta:
         model = model.Book
         fields = ("id", "title", "author", "inventory", "daily_fee")
+
+
+class BookBorrowingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = model.Book
+        fields = ("id", "title")
