@@ -27,7 +27,7 @@ class AuthorPermissionsApiTests(TestCase):
 
     def test_no_auth_forbidden(self):
         res = self.client.get(AUTHOR_URL)
-        self.assertEqual(res.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(res.status_code, status.HTTP_401_UNAUTHORIZED)
 
     def test_non_admin_forbidden(self):
         self._assert_author_list_forbidden(is_staff=False)
