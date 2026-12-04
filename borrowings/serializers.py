@@ -25,7 +25,7 @@ class BorrowingDetailSerializer(serializers.ModelSerializer):
 
 class BorrowingListSerializer(serializers.ModelSerializer):
     user_id = serializers.IntegerField(source="user.id", read_only=True)
-    book_id = serializers.IntegerField(source="book.id", read_only=True)
+    book_title = serializers.CharField(source="book.title", read_only=True)
     user_email = serializers.EmailField(source="user.email", read_only=True)
 
     class Meta:
@@ -34,7 +34,7 @@ class BorrowingListSerializer(serializers.ModelSerializer):
             "id",
             "user_id",
             "user_email",
-            "book_id",
+            "book_title",
         )
 
 
