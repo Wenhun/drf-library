@@ -34,3 +34,11 @@ class BorrowingViewSet(viewsets.ModelViewSet):
         book = borrowing.book
         book.inventory -= 1
         book.save()
+
+    def get_queryset(self) -> QuerySet:
+        queryset = Borrowing.objects.select_related("user", "book")
+
+        if self.request.user.is_staff:
+            return queryset
+
+        return queryset.filter(user=self.request.user)
