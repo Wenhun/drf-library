@@ -1,8 +1,10 @@
 from rest_framework import serializers
 from library.serializers import BookBorrowingSerializer
-from library.serializers import BookBorrowingSerializer
 from user.serializers import UserBorrowingSerializer
 from borrowings.models import Borrowing
+from library.models import Book
+
+from datetime import date
 
 
 class BorrowingDetailSerializer(serializers.ModelSerializer):
@@ -34,3 +36,25 @@ class BorrowingListSerializer(serializers.ModelSerializer):
             "user_email",
             "book_id",
         )
+
+
+class BorrowingCreateSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Borrowing
+        fields = (
+            "book",
+            "expected_return_date",
+        )
+
+    def validate_book(self, value: Book) -> Book:
+        if value.inventory < 1:
+            raise serializers.ValidationError("Book is not available.")
+
+        return value
+
+    def validate_expected_return_date(self, value: date) -> date:
+        if value < date.today():
+            raise serializers.ValidationError("Expected return date must be in future.")
+
+        return value
