@@ -4,14 +4,12 @@ from django.test import TestCase
 from rest_framework import status
 from rest_framework.test import APIClient
 
-User = get_user_model()
-
 
 class JWTAuthTests(TestCase):
     def setUp(self):
         self.client = APIClient()
 
-        self.user = User.objects.create_user(
+        self.user = get_user_model().objects.create_user(
             email="testuser@test.com",
             password="StrongPassword123",
         )
