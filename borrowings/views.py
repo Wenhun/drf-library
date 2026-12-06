@@ -38,7 +38,16 @@ class BorrowingViewSet(viewsets.ModelViewSet):
     def get_queryset(self) -> QuerySet:
         queryset = Borrowing.objects.select_related("user", "book")
 
-        if self.request.user.is_staff:
-            return queryset
+        is_active = self.request.query_params.get("is_active")
+        user_id = self.request.query_params.get("user_id")
 
-        return queryset.filter(user=self.request.user)
+        if not self.request.user.is_staff:
+            queryset = queryset.filter(user=self.request.user)
+
+        if is_active == "true":
+            queryset = queryset.filter(actual_return_date__isnull=True)
+
+        if self.request.user.is_staff and user_id:
+            queryset = queryset.filter(user_id=user_id)
+
+        return queryset
