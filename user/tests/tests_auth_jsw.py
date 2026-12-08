@@ -6,7 +6,7 @@ from rest_framework.test import APIClient
 
 
 class JWTAuthTests(TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.client = APIClient()
 
         self.user = get_user_model().objects.create_user(
@@ -17,7 +17,7 @@ class JWTAuthTests(TestCase):
         self.token_url = "/api/user/token/"
         self.protected_url = "/api/library/books/"
 
-    def test_get_jwt_token_success(self):
+    def test_get_jwt_token_success(self) -> None:
         response = self.client.post(
             self.token_url,
             {
@@ -31,7 +31,7 @@ class JWTAuthTests(TestCase):
         self.assertIn("access", response.data)
         self.assertIn("refresh", response.data)
 
-    def test_get_jwt_token_invalid_credentials(self):
+    def test_get_jwt_token_invalid_credentials(self) -> None:
         response = self.client.post(
             self.token_url,
             {
@@ -43,12 +43,12 @@ class JWTAuthTests(TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-    def test_access_protected_endpoint_without_token(self):
+    def test_access_protected_endpoint_without_token(self) -> None:
         response = self.client.get(self.protected_url)
 
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-    def test_access_protected_endpoint_with_token(self):
+    def test_access_protected_endpoint_with_token(self) -> None:
         token_response = self.client.post(
             self.token_url,
             {
@@ -66,7 +66,7 @@ class JWTAuthTests(TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-    def test_login_with_nonexistent_email(self):
+    def test_login_with_nonexistent_email(self) -> None:
         response = self.client.post(
             self.token_url,
             {

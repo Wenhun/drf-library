@@ -3,8 +3,8 @@ from django.contrib.auth import get_user_model
 from django.urls import reverse
 from rest_framework.test import APIClient
 from rest_framework import status
-from library.models import Author, Book
-from library.serializers import AuthorSerializer, BookListSerializer
+from library.models import Book
+from library.serializers import BookListSerializer
 from library.tests.test_author_api import sample_author
 
 BOOK_URL = reverse("library:books-list")
@@ -63,7 +63,7 @@ class AdminBookApiTests(TestCase):
         self.client.force_authenticate(self.user)
 
     def test_create_book(self):
-        author = sample_author()
+        sample_author()
         payload = {
             "title": "test",
             "cover": "soft",

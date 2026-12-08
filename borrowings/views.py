@@ -1,5 +1,3 @@
-from datetime import date
-
 from django.db.models import QuerySet
 from rest_framework.decorators import action
 from rest_framework.request import Request
@@ -8,12 +6,10 @@ from rest_framework.response import Response
 from borrowings.serializers import *
 from rest_framework import viewsets, status
 from borrowings.models import Borrowing
-from rest_framework.serializers import ModelSerializer
+from rest_framework.serializers import BaseSerializer
 from rest_framework.permissions import IsAuthenticated
 
 from typing import Type
-
-from library.models import Book
 
 
 class BorrowingViewSet(viewsets.ModelViewSet):
@@ -21,7 +17,7 @@ class BorrowingViewSet(viewsets.ModelViewSet):
     serializer_class = BorrowingDetailSerializer
     permission_classes = (IsAuthenticated,)
 
-    def get_serializer_class(self) -> Type[ModelSerializer]:
+    def get_serializer_class(self) -> Type[BaseSerializer]:
         """Return the appropriate serializer class based on the request."""
 
         if self.action == "list":
@@ -35,7 +31,7 @@ class BorrowingViewSet(viewsets.ModelViewSet):
 
         return super().get_serializer_class()
 
-    def perform_create(self, serializer: ModelSerializer) -> None:
+    def perform_create(self, serializer: BaseSerializer) -> None:
         borrowing = serializer.save(user=self.request.user)
 
         book = borrowing.book
