@@ -35,11 +35,11 @@ class BorrowingListSerializer(serializers.ModelSerializer):
             "user_id",
             "user_email",
             "book_title",
+            "actual_return_date"
         )
 
 
 class BorrowingCreateSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Borrowing
         fields = (

@@ -8,6 +8,7 @@ from rest_framework import viewsets, status
 from borrowings.models import Borrowing
 from rest_framework.serializers import BaseSerializer
 from rest_framework.permissions import IsAuthenticated
+from borrowings.services.telegram import TelegramNotificationService
 
 from typing import Type
 
@@ -37,6 +38,14 @@ class BorrowingViewSet(viewsets.ModelViewSet):
         book = borrowing.book
         book.inventory -= 1
         book.save()
+
+        # Telegram notifications should not break borrowing creation
+        try:
+            TelegramNotificationService.send_create_borrowing_notification(
+                borrowing=borrowing
+            )
+        except Exception:
+            pass
 
     def get_queryset(self) -> QuerySet:
         queryset = Borrowing.objects.select_related("user", "book")
@@ -72,6 +81,14 @@ class BorrowingViewSet(viewsets.ModelViewSet):
 
         borrowing.save()
         book.save()
+
+        # Telegram notifications should not break borrowing return
+        try:
+            TelegramNotificationService.send_return_borrowing_notification(
+                borrowing=borrowing
+            )
+        except Exception:
+            pass
 
         return Response(
             {"detail": "Book returned successfully"}, status=status.HTTP_200_OK
