@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "user",
     "borrowings",
+    "django_q",
 ]
 
 MIDDLEWARE = [
@@ -128,6 +129,13 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
+}
+
+Q_CLUSTER = {
+    "name": "library",
+    "workers": 1,
+    "timeout": 60,
+    "orm": "default",
 }
 
 # Static files (CSS, JavaScript, Images)
