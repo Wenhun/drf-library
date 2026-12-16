@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "user",
     "borrowings",
     "django_q",
+    "payments"
 ]
 
 MIDDLEWARE = [
