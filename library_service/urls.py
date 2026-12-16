@@ -23,4 +23,5 @@ urlpatterns = [
     path("api/library/", include("library.urls", namespace="library")),
     path("api/user/", include("user.urls", namespace="user")),
     path("api/borrowing/", include("borrowings.urls", namespace="borrowing")),
+    path("api/payments/", include("payments.urls", namespace="payments")),
 ]
