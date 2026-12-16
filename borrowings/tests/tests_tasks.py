@@ -8,7 +8,6 @@ from borrowings.tasks import check_overdue_borrowings
 from borrowings.models import Borrowing
 from library.models import Book
 from user.models import User
-from borrowings.services.telegram import TelegramNotificationService
 
 
 class TasksTests(TestCase):
